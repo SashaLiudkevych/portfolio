@@ -84,86 +84,86 @@
         // Banco de más de 500 palabras cotidianas y básicas en español (A1-A2)
         const wordBank = [
             // Casa y Hogar
-            "La casa", "La puerta", "La ventana", "La pared", "El suelo", "El techo", "La cocina", "El baño", "El salón",
-            "El dormitorio", "La cama", "La almohada", "La manta", "La sábana", "La mesa", "La silla", "El sofá", "El sillón",
-            "El armario", "El espejo", "La lámpara", "La alfombra", "La televisión", "El teléfono", "El reloj", "El cuadro",
-            "La llave", "El plato", "El vaso", "La taza", "El tenedor", "El cuchillo", "La cuchara", "La servilleta", "La sartén",
-            "La olla", "El horno", "El microondas", "La nevera", "El congelador", "La escoba", "El cubo", "El jabón", "La toalla",
-            "El cepillo", "La pasta de dientes", "El champú", "El papel higiénico", "El grifo", "La ducha", "La bañera", "El balcón",
-            "El jardín", "El garaje", "El timbre", "La radio", "El ordenador", "El teclado", "El ratón", "El cargador",
+            "La escalera", "El pasillo", "La entrada", "El comedor", "El patio", "La terraza", "El sótano", "El ático", "El tejado",
+            "La chimenea", "La cortina", "La persiana", "El colchón", "El cojín", "La estantería", "El estante", "El cajón", "La cómoda",
+            "El escritorio", "La mesita de noche", "El perchero", "La percha", "El mantel", "El jarrón", "La maceta", "La vela",
+            "La bombilla", "El enchufe", "El interruptor", "El cable", "El ventilador", "La lavadora", "La aspiradora", "La plancha", "El tendedero",
+            "La esponja", "El trapo", "El detergente", "El recogedor", "La papelera", "La cesta", "La bandeja", "La jarra", "La botella",
+            "El frasco", "La tapa", "El tazón", "El cucharón", "El rallador", "El colador", "El delantal", "La tostadora",
+            "La licuadora", "La cafetera", "El fregadero", "El lavabo", "El peine", "El secador", "La cerradura", "El candado",
 
             // Comida y Bebida
-            "El agua", "El pan", "El café", "El té", "La leche", "El queso", "El huevo", "La carne", "El pollo", "El pescado",
-            "El arroz", "La pasta", "La sopa", "La ensalada", "La fruta", "La manzana", "El plátano", "La naranja", "El limón",
-            "La fresa", "La uva", "La piña", "El melocotón", "La verdura", "La patata", "El tomate", "La cebolla", "El ajo",
-            "La zanahoria", "El pepino", "La lechuga", "La pimienta", "La sal", "El azúcar", "El aceite", "El vinagre",
-            "La mantequilla", "La mermelada", "El miel", "El chocolate", "El pastel", "La galleta", "El helado", "El jugo",
-            "La cerveza", "El vino", "La pizza", "La hamburguesa", "El bocadillo", "Las patatas fritas", "El arroz con leche",
+            "La pera", "El mango", "La papaya", "La sandía", "El melón", "La mandarina", "La cereza", "La ciruela", "El kiwi", "El coco",
+            "El aguacate", "La mora", "La frambuesa", "La granadilla", "El maracuyá", "La acelga", "La espinaca", "El brócoli", "La coliflor",
+            "La calabaza", "El pimiento", "La berenjena", "El rábano", "El maíz", "Las lentejas", "Los garbanzos", "Los frijoles", "La avena",
+            "La harina", "El yogur", "La crema", "El jamón", "La salchicha", "El atún", "El camarón", "El pulpo a la parrilla",
+            "La tortilla", "La empanada", "El tamal", "El ceviche", "Las tostadas", "El cereal", "El flan", "El pudín",
+            "El caramelo", "La limonada", "El batido", "El desayuno", "El almuerzo", "La merienda", "La cena",
 
             // Ropa y Accesorios
-            "La ropa", "La camiseta", "La camisa", "Los pantalones", "Los vaqueros", "El vestido", "La falda", "El abrigo",
-            "La chaqueta", "El jersey", "El sudadera", "Los zapatos", "Las zapatillas", "Las botas", "Los calcetines",
-            "La ropa interior", "El pijama", "El sombrero", "La gorra", "El bufanda", "Los guantes", "El cinturón", "El reloj",
-            "Las gafas", "Las gafas de sol", "El bolso", "La mochila", "La billetera", "El paraguas", "El anillo", "El collar",
+            "La blusa", "El chaleco", "El traje", "La corbata", "La bata", "El uniforme", "El impermeable", "El poncho",
+            "La camiseta sin mangas", "Los pantalones cortos", "El traje de baño", "Las sandalias", "Las pantuflas", "Los tacones", "Los cordones",
+            "La suela", "La manga", "El bolsillo", "El botón", "La cremallera", "La capucha", "El pañuelo", "La pulsera",
+            "Los aretes", "El broche", "La diadema", "El lazo", "La hebilla", "La tela", "La lana", "El algodón",
 
             // Persona y Cuerpo
-            "La persona", "El hombre", "La mujer", "El niño", "La niña", "El bebé", "El amigo", "La amiga", "La familia",
-            "El padre", "La madre", "El hijo", "La hija", "El hermano", "La hermana", "El abuelo", "La abuela", "El tío",
-            "La tía", "El primo", "La prima", "El vecino", "La cabeza", "El pelo", "La cara", "El ojo", "La nariz",
-            "La boca", "El diente", "La lengua", "La oreja", "El cuello", "El hombro", "El brazo", "La mano", "El dedo",
-            "El pecho", "La espalda", "El estómago", "La pierna", "La rodilla", "El pie", "El corazón", "La sangre",
+            "La pareja", "El esposo", "La esposa", "El nieto", "La nieta", "El sobrino", "La sobrina", "El padrino", "La madrina",
+            "Los gemelos", "El compañero", "La compañera", "El invitado", "La invitada", "El profesor", "La profesora", "El médico", "La enfermera",
+            "El cocinero", "La panadera", "El conductor", "La cantante", "El pintor", "La actriz", "El policía", "La bombera", "La frente",
+            "La mejilla", "La barbilla", "La ceja", "La pestaña", "El labio", "La muela", "La garganta", "El codo", "La muñeca",
+            "La uña", "La cintura", "La cadera", "El tobillo", "El talón", "La piel", "El hueso", "El músculo",
 
             // Ciudad, Transporte y Lugares
-            "La ciudad", "El pueblo", "La calle", "La avenida", "La plaza", "El parque", "El edificio", "El rascacielos",
-            "La tienda", "El supermercado", "El mercado", "El centro comercial", "El restaurante", "El bar", "La cafetería",
-            "El hotel", "El banco", "El hospital", "La farmacia", "La escuela", "El colegio", "La universidad", "La biblioteca",
-            "El museo", "El cine", "El teatro", "La estación", "El aeropuerto", "La parada", "El coche", "El autobús",
-            "El tren", "El metro", "El tranvía", "La bicicleta", "La moto", "El taxi", "El avión", "El barco",
-            "El semáforo", "El puente", "El camino", "El tráfico", "El billete", "El pasaporte", "El mapa",
+            "El barrio", "La esquina", "La acera", "El cruce", "El paso de peatones", "La rotonda", "La carretera", "La autopista",
+            "El túnel", "La cuesta", "El carril", "La ruta", "La panadería", "La carnicería", "La frutería",
+            "La heladería", "La peluquería", "La librería", "La papelería", "La ferretería", "La comisaría", "La oficina de correos", "La clínica",
+            "La guardería", "El gimnasio", "La piscina", "El estadio", "El zoológico", "La iglesia", "El castillo", "La torre",
+            "El monumento", "La fuente", "El puerto", "El muelle", "La terminal", "El andén", "El camión", "La camioneta",
+            "La ambulancia", "El helicóptero", "El velero", "La canoa", "La rueda", "El volante", "El freno",
 
             // Naturaleza y Tiempo Atmosférico
-            "El sol", "La luna", "La estrella", "El cielo", "La nube", "La lluvia", "La nieve", "El viento",
-            "El aire", "El fuego", "La tierra", "El mar", "El océano", "El río", "El lago", "La playa",
-            "La montaña", "El bosque", "El árbol", "La flor", "La planta", "La hierba", "La isla", "El campo",
-            "El calor", "El frío", "El tiempo", "El clima", "La tormenta", "El arcoíris", "El hielo",
+            "La colina", "El valle", "El volcán", "La selva", "El desierto", "La cueva", "La cascada", "La laguna",
+            "El arroyo", "La costa", "La ola", "La arena", "La roca", "La piedra", "El barro", "El polvo",
+            "La rama", "La raíz", "La hoja", "El tronco", "La semilla", "El pétalo", "El cactus", "La palmera",
+            "El pino", "La niebla", "El granizo", "El trueno", "El relámpago", "La brisa", "La sombra",
 
             // Animales
-            "El perro", "El gato", "El pájaro", "El pez", "El caballo", "La vaca", "El cerdo", "La oveja",
-            "La cabra", "El ratón", "El león", "El tigre", "El elefante", "El oso", "El mono", "El conejo",
-            "El pato", "El pollo", "La gallina", "El gallo", "La serpiente", "La rana", "La araña", "La mosca",
-            "El mosquito", "La mariposa", "La abeja", "El delfín", "La ballena", "El tiburón",
+            "La jirafa", "La cebra", "El rinoceronte", "El hipopótamo", "El canguro", "El panda", "El lobo", "El zorro",
+            "La ardilla", "El erizo", "El ciervo", "El burro", "La llama", "La alpaca", "El camello", "La tortuga",
+            "El cocodrilo", "La iguana", "El pingüino", "El búho", "El loro", "El águila", "El colibrí", "La paloma",
+            "El pavo", "La foca", "El pulpo", "El cangrejo", "La hormiga", "El caracol",
 
             // Tiempo y Calendario
-            "El día", "La noche", "La mañana", "La tarde", "La madrugada", "Hoy", "Ayer", "Mañana",
-            "El segundo", "El minuto", "La hora", "La semana", "El mes", "El año", "El siglo", "El fin de semana",
-            "El lunes", "El martes", "El miércoles", "El jueves", "El viernes", "El sábado", "El domingo",
-            "La primavera", "El verano", "El otoño", "El invierno", "El cumpleaños", "La fiesta", "Las vacaciones",
+            "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto",
+            "Septiembre", "Octubre", "Noviembre", "Diciembre", "El mediodía", "La medianoche", "El amanecer", "El atardecer",
+            "Anteayer", "Anoche", "Pasado mañana", "Pronto", "Temprano", "Tarde", "Ahora",
+            "Luego", "Antes", "Después", "Siempre", "Nunca", "A veces", "A menudo",
 
             // Objetos Escolares, Trabajo y Tecnología
-            "El libro", "El cuaderno", "El lápiz", "El bolígrafo", "La goma", "La regla", "Las tijeras", "El papel",
-            "La carta", "El sobre", "El periódico", "La revista", "La foto", "La cámara", "La pantalla", "La batería",
-            "El mensaje", "El correo", "La red", "La página", "El juego", "La música", "La canción", "La película",
-            "El dinero", "El euro", "El dólar", "La tarjeta", "La cuenta", "El precio", "La factura", "El regalo",
+            "La carpeta", "El estuche", "El marcador", "La tiza", "La pizarra", "El sacapuntas", "El pegamento", "La cinta adhesiva",
+            "El pincel", "La tinta", "La cartulina", "La calculadora", "El diccionario", "La agenda", "El calendario", "El dibujo",
+            "La tarea", "El examen", "La lección", "El recreo", "El aula", "La oficina", "La reunión", "El proyecto",
+            "El horario", "La impresora", "El archivo", "La contraseña", "Los auriculares", "El micrófono", "El altavoz", "La tableta",
 
             // Acciones y Verbos Básicos (Sustantivados o en Infinitivo)
-            "Comer", "Beber", "Dormir", "Hablar", "Escuchar", "Leer", "Escribir", "Caminar", "Correr", "Nadar",
-            "Jugar", "Trabajar", "Estudiar", "Comprar", "Vender", "Cocinar", "Limpiar", "Lavar", "Mirar", "Ver",
-            "Abrir", "Cerrar", "Viajar", "Cantar", "Bailar", "Conducir", "Pintar", "Ayudar", "Buscar", "Encontrar",
-            "Pensar", "Aprender", "Entender", "Sonreír", "Vivir", "Pagar", "Llamar", "Preguntar", "Responder",
+            "Saltar", "Subir", "Bajar", "Entrar", "Salir", "Llegar", "Volver", "Venir", "Ir", "Llevar",
+            "Traer", "Dar", "Recibir", "Enviar", "Esperar", "Querer", "Preferir", "Elegir", "Recordar", "Olvidar",
+            "Conocer", "Saber", "Contar", "Mostrar", "Explicar", "Repetir", "Practicar", "Dibujar", "Cortar", "Pegar",
+            "Mezclar", "Probar", "Compartir", "Invitar", "Visitar", "Descansar", "Despertarse", "Vestirse", "Abrazar",
 
             // Calificativos y Adjetivos Cotidianos
-            "Grande", "Pequeño", "Bueno", "Malo", "Bonito", "Feo", "Nuevo", "Viejo", "Joven", "Fácil",
-            "Difícil", "Rápido", "Lento", "Alto", "Bajo", "Caliente", "Frío", "Limpio", "Sucio", "Feliz",
-            "Triste", "Cansado", "Enfermo", "Abierto", "Cerrado", "Lleno", "Vacío", "Caro", "Barato", "Rico",
+            "Alegre", "Tranquilo", "Nervioso", "Contento", "Preocupado", "Sorprendido", "Aburrido", "Divertido", "Amable", "Tímido",
+            "Valiente", "Paciente", "Puntual", "Fuerte", "Débil", "Ligero", "Pesado", "Suave", "Duro", "Dulce",
+            "Salado", "Ácido", "Amargo", "Seco", "Mojado", "Ancho", "Estrecho", "Largo", "Corto", "Cómodo",
 
             // Colores y Formas
-            "Rojo", "Azul", "Verde", "Amarillo", "Blanco", "Negro", "Gris", "Rosa", "Naranja", "Marrón",
-            "Morado", "El círculo", "El cuadrado", "El triángulo", "La línea", "El punto",
+            "Dorado", "Plateado", "Beige", "Turquesa", "Celeste", "Violeta", "Azul marino", "Verde oscuro", "Rojo claro", "El rectángulo",
+            "El óvalo", "El rombo", "La curva", "La cruz", "La espiral", "La esfera",
 
             // Conceptos y Palabras Variadas A1-A2
-            "El nombre", "La palabra", "La pregunta", "La respuesta", "La verdad", "La mentira", "La idea", "El problema",
-            "La solución", "El número", "La parte", "El todo", "El principio", "El final", "La salud", "La suerte",
-            "La paz", "El peligro", "La libertad", "El silencio", "El ruido", "La voz", "El olor", "El sabor"
+            "El apellido", "La dirección", "La edad", "El idioma", "La costumbre", "El permiso", "La invitación", "La sorpresa",
+            "El recuerdo", "El sueño", "La risa", "El miedo", "La alegría", "La tristeza", "El cariño", "La amistad",
+            "El abrazo", "El beso", "La ayuda", "El consejo", "La noticia", "El turno", "La prisa", "La razón"
         ];
 
         let score = 0;
