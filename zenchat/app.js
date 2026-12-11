@@ -1,6 +1,13 @@
 (function () {
   'use strict';
   var config = window.ZEN_CONFIG, session = null, users = {}, selected = null, timer = null, generation = 0, loading = false;
+  var sessionKey = 'zen_chat_session';
+  function saveSession() { try { localStorage.setItem(sessionKey, JSON.stringify(session)); } catch (e) { status('Браузер не зберігає вхід. Перевірте налаштування зберігання даних.'); } }
+  function startApp(email) {
+    el('password').value=''; el('login').hidden=true; el('app').hidden=false; el('logout').hidden=false; el('identity').textContent='Ви увійшли: '+email;
+    loadUsers().catch(function(err){status('Не вдалося завантажити користувачів: '+err.message);});
+    clearInterval(timer); timer=setInterval(function(){if(!session)return; loadUsers().catch(function(e){status('Помилка оновлення: '+e.message);}); loadMessages();},Math.max(10,Number(config.refreshSeconds)||20)*1000);
+  }
   function el(id) { return document.getElementById(id); }
   function status(text) { el('status').textContent = text || ''; }
   function request(url, method, body) {
@@ -17,7 +24,7 @@
     if (!session) return Promise.reject(new Error('Увійдіть знову.'));
     if (Date.now() < session.expires - 60000) return Promise.resolve(session.idToken);
     return request('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(config.apiKey), 'POST', {grant_type:'refresh_token', refresh_token:session.refreshToken}).then(function (d) {
-      session.idToken=d.id_token; session.refreshToken=d.refresh_token; session.expires=Date.now()+Number(d.expires_in)*1000; return session.idToken;
+      session.idToken=d.id_token; session.refreshToken=d.refresh_token; session.expires=Date.now()+Number(d.expires_in)*1000; saveSession(); return session.idToken;
     });
   }
   function db(path, method, data) { return token().then(function(t) { return request(config.databaseURL.replace(/\/$/, '') + '/' + path + '.json?auth=' + encodeURIComponent(t), method, data); }); }
@@ -44,16 +51,16 @@
       }); box.textContent=''; box.appendChild(fragment); if(nearBottom || !old) box.scrollTop=box.scrollHeight; status('');
     }).catch(function(e){status('Не вдалося завантажити повідомлення: '+e.message);}).then(function(){loading=false; if(session && selected && (gen!==generation)) loadMessages();});
   }
-  function leave(){ session=null; selected=null; generation++; users={}; clearInterval(timer); el('app').hidden=true; el('logout').hidden=true; el('login').hidden=false; el('password').value=''; el('messages').textContent=''; el('messageForm').hidden=true; el('chatTitle').textContent='Виберіть співрозмовника'; }
+  function leave(){ session=null; try { localStorage.removeItem(sessionKey); } catch(e) {} selected=null; generation++; users={}; clearInterval(timer); el('app').hidden=true; el('logout').hidden=true; el('login').hidden=false; el('password').value=''; el('messages').textContent=''; el('messageForm').hidden=true; el('chatTitle').textContent='Виберіть співрозмовника'; }
   el('loginForm').onsubmit=function(e){e.preventDefault(); var email=el('email').value.trim(), password=el('password').value;
     if(!config || !config.apiKey || config.apiKey.indexOf('ВСТАВТЕ')!==-1 || config.databaseURL.indexOf('ВСТАВТЕ')!==-1){status('Спочатку налаштуйте config.js. Дивіться інструкцію.');return;}
     status('Вхід…'); request('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(config.apiKey),'POST',{email:email,password:password,returnSecureToken:true}).then(function(d){
-      session={uid:d.localId,idToken:d.idToken,refreshToken:d.refreshToken,expires:Date.now()+Number(d.expiresIn)*1000}; el('password').value=''; el('login').hidden=true; el('app').hidden=false; el('logout').hidden=false; el('identity').textContent='Ви увійшли: '+email; status('');
-      loadUsers().catch(function(err){status('Не вдалося завантажити користувачів: '+err.message);}); timer=setInterval(function(){if(!session)return; loadUsers().catch(function(e){status('Помилка оновлення: '+e.message);}); loadMessages();},Math.max(10,Number(config.refreshSeconds)||20)*1000);
+      session={uid:d.localId,idToken:d.idToken,refreshToken:d.refreshToken,expires:Date.now()+Number(d.expiresIn)*1000,email:email}; status(''); saveSession(); startApp(email);
     }).catch(function(err){status('Не вдалося увійти. Перевірте пошту, пароль і налаштування Firebase. '+err.message);});
   };
   el('logout').onclick=function(){leave();status('Ви вийшли.');}; el('refresh').onclick=function(){loadUsers().catch(function(e){status(e.message);}); loadMessages();};
   el('messageForm').onsubmit=function(e){e.preventDefault(); var text=el('message').value.trim(), target=selected; if(!text || !target || !session)return; var button=el('messageForm').querySelector('button[type=submit]'); button.disabled=true;
     db(roomPath(target),'POST',{sender:session.uid,text:text,createdAt:{'.sv':'timestamp'}}).then(function(){el('message').value='';status('');return loadMessages();}).catch(function(err){status('Не вдалося надіслати: '+err.message);}).then(function(){button.disabled=false;});
   };
+  try { var saved=JSON.parse(localStorage.getItem(sessionKey) || 'null'); if(saved && saved.uid && saved.idToken && saved.refreshToken && saved.email && config && config.apiKey && config.databaseURL) { session=saved; startApp(saved.email); } } catch(e) { try { localStorage.removeItem(sessionKey); } catch(ignore) {} }
 }());
