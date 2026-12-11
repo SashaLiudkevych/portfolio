@@ -6,11 +6,21 @@
       ".read": "auth != null && root.child('users').child(auth.uid).exists()",
       ".write": false
     },
+    "cleared": {
+      "$uid": {
+        "$other": {
+          ".read": "auth != null && auth.uid === $uid && root.child('users').child($uid).exists()",
+          ".write": "auth != null && auth.uid === $uid && root.child('users').child($uid).exists() && root.child('users').child($other).exists() && $uid !== $other",
+          ".validate": "newData.isNumber() && newData.val() === now"
+        }
+      }
+    },
     "rooms": {
       "$first": {
         "$second": {
           "messages": {
             ".read": "auth != null && ($first === auth.uid || $second === auth.uid) && root.child('users').child($first).exists() && root.child('users').child($second).exists() && $first < $second",
+            ".write": "auth != null && ($first === auth.uid || $second === auth.uid) && root.child('users').child($first).exists() && root.child('users').child($second).exists() && $first < $second && !newData.exists()",
             "$message": {
               ".write": "auth != null && ($first === auth.uid || $second === auth.uid) && root.child('users').child($first).exists() && root.child('users').child($second).exists() && $first < $second && !data.exists()",
               ".validate": "newData.hasChildren(['sender', 'text', 'createdAt']) && newData.child('sender').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 2000 && newData.child('createdAt').isNumber() && newData.child('createdAt').val() === now",

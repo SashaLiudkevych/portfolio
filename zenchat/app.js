@@ -41,10 +41,11 @@
   function loadMessages(){
     if(!selected || !session || loading) return Promise.resolve();
     loading=true; var current=selected, gen=generation;
-    return db(roomPath(current),'GET').then(function(data){
+    return Promise.all([db(roomPath(current),'GET'),db('cleared/'+session.uid+'/'+current,'GET')]).then(function(result){
+      var data=result[0], cutoff=result[1] || 0;
       if(!session || selected!==current || gen!==generation) return;
       var box=el('messages'), nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<60, old=box.textContent;
-      var fragment=document.createDocumentFragment(); Object.keys(data || {}).sort().forEach(function(key){var m=data[key]; if(!m || typeof m.text!=='string')return;
+      var fragment=document.createDocumentFragment(); Object.keys(data || {}).sort().forEach(function(key){var m=data[key]; if(!m || typeof m.text!=='string' || (typeof m.createdAt==='number' && m.createdAt <= cutoff))return;
         var item=document.createElement('div'), name=document.createElement('strong'), txt=document.createElement('div'), date=document.createElement('time'); item.className='message';
         name.textContent=m.sender===session.uid ? 'Ви' : ((users[m.sender] && users[m.sender].name) || 'Співрозмовник'); txt.textContent=m.text;
         if(typeof m.createdAt==='number') date.textContent=new Date(m.createdAt).toLocaleString(); item.appendChild(name); item.appendChild(txt); item.appendChild(date); fragment.appendChild(item);
@@ -59,6 +60,16 @@
     }).catch(function(err){status('Не вдалося увійти. Перевірте пошту, пароль і налаштування Firebase. '+err.message);});
   };
   el('logout').onclick=function(){leave();status('Ви вийшли.');}; el('refresh').onclick=function(){loadUsers().catch(function(e){status(e.message);}); loadMessages();};
+  el('clearHistory').onclick=function(){el('clearOptions').hidden=false;};
+  el('clearCancel').onclick=function(){el('clearOptions').hidden=true;};
+  function clearChat(both) {
+    var target=selected; if(!target || !session) return;
+    if(!window.confirm(both ? 'Видалити всі повідомлення цього чату для обох? Цю дію неможливо скасувати.' : 'Приховати наявну історію тільки для вас? У співрозмовника вона залишиться.')) return;
+    generation++; el('clearOptions').hidden=true;
+    var action=both ? db(roomPath(target),'DELETE') : db('cleared/'+session.uid+'/'+target,'PUT',{'.sv':'timestamp'});
+    action.then(function(){status('Історію очищено.'); if(selected===target) {el('messages').textContent=''; loadMessages();}}).catch(function(e){status('Не вдалося очистити історію: '+e.message);});
+  }
+  el('clearMine').onclick=function(){clearChat(false);}; el('clearBoth').onclick=function(){clearChat(true);};
   el('messageForm').onsubmit=function(e){e.preventDefault(); var text=el('message').value.trim(), target=selected; if(!text || !target || !session)return; var button=el('messageForm').querySelector('button[type=submit]'); button.disabled=true;
     db(roomPath(target),'POST',{sender:session.uid,text:text,createdAt:{'.sv':'timestamp'}}).then(function(){el('message').value='';status('');return loadMessages();}).catch(function(err){status('Не вдалося надіслати: '+err.message);}).then(function(){button.disabled=false;});
   };
