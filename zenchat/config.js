@@ -1,6 +1,6 @@
-// Публічні налаштування Firebase. Паролі та користувачі зберігаються у Firebase.
 window.ZEN_CONFIG = {
-  apiKey: "ВСТАВТЕ_API_KEY",
-  databaseURL: "https://ВСТАВТЕ-АДРЕСУ-БАЗИ.firebasedatabase.app",
-  refreshSeconds: 20
+  apiKey: "AIzaSyAGzhEpawy3V9JB2dtUvLoYYUQu20fJ8og",
+  authDomain: "zenchat-bfa22.firebaseapp.com",
+  databaseURL: "https://zenchat-bfa22-default-rtdb.firebaseio.com",
+  refreshSeconds: 5
 };
