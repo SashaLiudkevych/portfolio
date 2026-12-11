@@ -4,7 +4,30 @@
     ".write": false,
     "users": {
       ".read": "auth != null && root.child('users').child(auth.uid).exists()",
-      ".write": false
+      ".write": false,
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com' && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['name'])",
+        "name": {".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"},
+        "$other": {".validate": false}
+      }
+    },
+    "presence": {
+      ".read": "auth != null && root.child('users').child(auth.uid).exists()",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && root.child('users').child($uid).exists()",
+        ".validate": "newData.isNumber() && newData.val() === now"
+      }
+    },
+    "typing": {
+      "$from": {
+        "$to": {
+          ".read": "auth != null && auth.uid === $to && root.child('users').child($from).exists() && root.child('users').child($to).exists()",
+          ".write": "auth != null && auth.uid === $from && $from !== $to && root.child('users').child($from).exists() && root.child('users').child($to).exists()",
+          ".validate": "newData.isNumber() && newData.val() === now"
+        }
+      }
     },
     "cleared": {
       "$uid": {

@@ -74,5 +74,6 @@
   el('messageForm').onsubmit=function(e){e.preventDefault(); var text=el('message').value.trim(), target=selected; if(!text || !target || !session)return; var button=el('messageForm').querySelector('button[type=submit]'); button.disabled=true;
     db(roomPath(target),'POST',{sender:session.uid,text:text,createdAt:{'.sv':'timestamp'}}).then(function(){el('message').value='';status('');return loadMessages();}).catch(function(err){status('Не вдалося надіслати: '+err.message);}).then(function(){button.disabled=false;});
   };
+  window.zenChatAcceptGoogle = function (data) { session=data; status(''); saveSession(); startApp(data.email); };
   try { var saved=JSON.parse(localStorage.getItem(sessionKey) || 'null'); if(saved && saved.uid && saved.idToken && saved.refreshToken && saved.email && config && config.apiKey && config.databaseURL) { session=saved; startApp(saved.email); } } catch(e) { try { localStorage.removeItem(sessionKey); } catch(ignore) {} }
 }());
