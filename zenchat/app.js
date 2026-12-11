@@ -29,6 +29,7 @@
   }
   function db(path, method, data) { return token().then(function(t) { return request(config.databaseURL.replace(/\/$/, '') + '/' + path + '.json?auth=' + encodeURIComponent(t), method, data); }); }
   function roomPath(other) { var a=[session.uid, other].sort(); return 'rooms/' + a[0] + '/' + a[1] + '/messages'; }
+  window.zenChatSelectedUser = function () { return selected; };
   function drawUsers() {
     var list=el('users'); list.textContent=''; var count=0;
     Object.keys(users).sort(function(a,b){return String(users[a].name || '').localeCompare(String(users[b].name || ''));}).forEach(function(id){
